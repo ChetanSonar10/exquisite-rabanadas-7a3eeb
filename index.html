@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chetan Sonar — Product Manager</title>
+<meta name="description" content="Product Manager with 13+ years of experience in eCommerce, enterprise platforms, and AI-powered products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* ── PALETTE: Deep Slate + Warm Amber Gold ── */
+:root {
+  --gold: #F0A500;
+  --gold-l: #FFBF2E;
+  --gold-dim: rgba(240,165,0,.12);
+  --gold-b: rgba(240,165,0,.3);
+  --bg: #080A0F;
+  --surf: #0D1018;
+  --card: #131620;
+  --card2: #181C28;
+  --bdr: #1E2130;
+  --bdr2: #252A3A;
+  --text: #E8E4DC;
+  --muted: #7A7D8F;
+  --subtle: #2A2E3F;
+  --white: #FFFFFF;
+  --fd: 'Syne', sans-serif;
+  --fb: 'DM Sans', sans-serif;
+  --r: 12px; --rl: 20px; --rs: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+::selection{background:var(--gold);color:#000;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+strong{color:var(--white);font-weight:600;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:66px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.5rem,5vw,3rem);
+  background:rgba(8,10,15,.92);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--bdr);
+  transition:background .3s;
+}
+.nav-logo{font-family:var(--fd);font-size:1.15rem;font-weight:700;color:var(--gold);letter-spacing:-.01em;}
+.nav-center{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:0;list-style:none;}
+.nav-center a{
+  font-size:.85rem;font-weight:500;color:var(--muted);
+  padding:.5rem 1.1rem;position:relative;transition:color .25s;display:block;
+}
+.nav-center a::after{
+  content:'';position:absolute;bottom:-1px;left:1.1rem;right:1.1rem;
+  height:2px;background:var(--gold);border-radius:2px;
+  transform:scaleX(0);transform-origin:center;transition:transform .3s ease;
+}
+.nav-center a:hover,.nav-center a.active{color:var(--gold);}
+.nav-center a:hover::after,.nav-center a.active::after{transform:scaleX(1);}
+.nav-cta{
+  background:var(--gold);color:#000;
+  padding:9px 20px;border-radius:var(--rs);
+  font-weight:600;font-size:.83rem;
+  transition:all .2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 6px 20px rgba(240,165,0,.25);}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;padding-top:66px;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgba(240,165,0,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(99,102,241,.04) 0%, transparent 60%);
+}
+.hero-grid-lines{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--bdr) 1px,transparent 1px),
+    linear-gradient(90deg,var(--bdr) 1px,transparent 1px);
+  background-size:60px 60px;opacity:.3;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 70%);
+}
+.float-imgs{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.fi{
+  position:absolute;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(240,165,0,.1);
+  animation:fiFloat 20s ease-in-out infinite;
+}
+.fi img{width:100%;height:100%;object-fit:cover;opacity:.06;filter:saturate(0);}
+.fi1{width:240px;height:136px;top:12%;right:3%;animation-delay:0s;}
+.fi2{width:200px;height:114px;top:30%;right:20%;animation-delay:-5s;}
+.fi3{width:220px;height:125px;bottom:20%;right:6%;animation-delay:-10s;}
+.fi4{width:180px;height:102px;top:58%;right:30%;animation-delay:-3s;}
+.fi5{width:170px;height:97px;top:15%;right:38%;animation-delay:-7s;}
+.fi6{width:210px;height:119px;bottom:12%;right:22%;animation-delay:-14s;}
+@keyframes fiFloat{
+  0%,100%{transform:translateY(0) rotate(-.5deg);}
+  40%{transform:translateY(-16px) rotate(1deg);}
+  70%{transform:translateY(8px) rotate(-.3deg);}
+}
+.hero-wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 clamp(1.5rem,5vw,2.5rem);width:100%;}
+.hero-inner{display:grid;grid-template-columns:1fr 300px;gap:4rem;align-items:center;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold-dim);border:1px solid var(--gold-b);
+  border-radius:100px;padding:6px 16px;margin-bottom:2rem;
+  font-size:.76rem;font-weight:600;color:var(--gold);letter-spacing:.08em;
+  text-transform:uppercase;
+  opacity:0;animation:fadeUp .6s .2s ease forwards;
+}
+.hero-pulse{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero-h1{
+  font-family:var(--fd);font-weight:800;
+  font-size:clamp(2.6rem,5.5vw,4.4rem);
+  color:var(--white);line-height:1.05;
+  letter-spacing:-.03em;margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .7s .3s ease forwards;
+}
+.hero-h1 .accent{color:var(--gold);}
+.hero-h1 .italic{font-style:italic;font-weight:400;}
+.hero-sub{
+  font-size:1.02rem;color:var(--muted);
+  max-width:500px;line-height:1.85;
+  margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp .7s .4s ease forwards;
+}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s .5s ease forwards;
+}
+.btn-p{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:#000;padding:13px 26px;
+  border-radius:var(--rs);font-weight:700;font-size:.88rem;
+  transition:all .25s;
+}
+.btn-p:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 30px rgba(240,165,0,.3);}
+.btn-g{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--text);padding:13px 26px;
+  border-radius:var(--rs);font-weight:600;font-size:.88rem;
+  border:1px solid var(--bdr2);transition:all .25s;
+}
+.btn-g:hover{border-color:var(--gold-b);color:var(--gold);}
+.hero-photo{
+  position:relative;
+  opacity:0;animation:fadeIn .9s .5s ease forwards;
+}
+.photo-frame{
+  width:280px;height:320px;border-radius:20px;
+  background:var(--card);border:1px solid var(--bdr2);
+  overflow:hidden;position:relative;
+  box-shadow:0 0 0 4px var(--bg), 0 0 0 5px var(--bdr2), 0 20px 60px rgba(0,0,0,.5);
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+.photo-init{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+}
+.photo-letters{font-family:var(--fd);font-size:5rem;font-weight:800;color:var(--gold);line-height:1;opacity:.6;}
+.photo-hint{font-size:.75rem;color:var(--muted);text-align:center;padding:0 20px;line-height:1.5;}
+.photo-ring{
+  position:absolute;inset:-8px;border-radius:24px;
+  border:1px solid var(--gold-b);
+  animation:ringAnim 4s ease infinite;pointer-events:none;
+}
+@keyframes ringAnim{0%,100%{opacity:.3;transform:scale(1);}50%{opacity:.08;transform:scale(1.03);}}
+.photo-decor{
+  position:absolute;bottom:-16px;right:-16px;
+  width:80px;height:80px;border-radius:16px;
+  background:var(--gold-dim);border:1px solid var(--gold-b);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  overflow:hidden;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+  background:var(--surf);padding:0;
+}
+.marquee-row{display:flex;animation:marquee 35s linear infinite;width:max-content;}
+.marquee-row:hover{animation-play-state:paused;}
+.mi{
+  display:flex;align-items:center;gap:8px;padding:16px 28px;
+  white-space:nowrap;font-size:.82rem;font-weight:600;color:var(--muted);
+  border-right:1px solid var(--bdr);transition:color .2s;
+}
+.mi:hover{color:var(--gold);}
+.mi-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SECTIONS ── */
+.section{padding:clamp(80px,10vw,120px) 0;}
+.section-bg{background:var(--surf);}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1.5rem,5vw,2.5rem);}
+.sec-eyebrow{
+  font-size:.72rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:.9rem;display:block;
+}
+.sec-title{
+  font-family:var(--fd);font-size:clamp(1.9rem,3.8vw,2.8rem);
+  color:var(--white);line-height:1.12;margin-bottom:1rem;font-weight:800;
+  letter-spacing:-.02em;
+}
+.sec-sub{color:var(--muted);font-size:.98rem;max-width:600px;line-height:1.85;margin-bottom:3rem;}
+.divider{height:1px;background:var(--bdr);}
+
+/* CURTAIN REVEAL */
+.curtain-outer{overflow:hidden;margin-bottom:.2rem;}
+.curtain-inner{
+  transform:translateY(105%);
+  transition:transform .95s cubic-bezier(.16,1,.3,1);
+  display:block;
+}
+.curtain-outer.revealed .curtain-inner{transform:translateY(0);}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.sr.visible{opacity:1;transform:none;}
+.d1{transition-delay:.06s;}.d2{transition-delay:.12s;}.d3{transition-delay:.18s;}
+.d4{transition-delay:.24s;}.d5{transition-delay:.30s;}.d6{transition-delay:.36s;}
+.d7{transition-delay:.42s;}.d8{transition-delay:.48s;}.d9{transition-delay:.54s;}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:5rem;align-items:start;}
+.about-text p{color:var(--muted);line-height:1.88;margin-bottom:.9rem;font-size:.96rem;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2.5rem;}
+.stat{
+  background:var(--card);border:1px solid var(--bdr2);
+  border-radius:var(--r);padding:18px 20px;
+  transition:border-color .3s,transform .3s;
+}
+.stat:hover{border-color:var(--gold-b);transform:translateY(-3px);}
+.stat-n{font-family:var(--fd);font-size:2.2rem;font-weight:800;color:var(--gold);line-height:1;}
+.stat-l{font-size:.78rem;color:var(--muted);margin-top:4px;font-weight:500;}
+.cert-title{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:1.2rem;}
+.certs{display:flex;flex-direction:column;gap:10px;}
+.cert{
+  background:var(--card);border:1px solid var(--bdr2);
+  border-radius:var(--r);padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+  transition:border-color .3s,transform .3s;
+}
+.cert:hover{border-color:var(--gold-b);transform:translateX(5px);}
+.cdot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.cname{font-size:.87rem;font-weight:600;color:var(--white);}
+.ciss{font-size:.75rem;color:var(--muted);}
+
+/* ── PROJECTS ── */
+.proj-list{display:flex;flex-direction:column;gap:3px;}
+.pb{
+  background:var(--card);border:1px solid var(--bdr2);
+  border-radius:var(--rl);overflow:hidden;
+  cursor:pointer;transition:border-color .35s;
+}
+.pb:hover{border-color:var(--gold-b);}
+.pb-top{
+  display:grid;grid-template-columns:72px 1fr auto;
+  gap:2rem;align-items:center;padding:28px 32px;
+  transition:background .3s;
+}
+.pb:hover .pb-top{background:var(--card2);}
+.pb-num{
+  font-family:var(--fd);font-size:2.6rem;font-weight:800;
+  color:var(--bdr2);line-height:1;font-style:italic;
+  transition:color .35s;
+}
+.pb:hover .pb-num{color:rgba(240,165,0,.2);}
+.pb-tag{
+  font-size:.68rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold);
+  background:var(--gold-dim);border:1px solid var(--gold-b);
+  border-radius:100px;padding:3px 10px;display:inline-block;margin-bottom:7px;
+}
+.pb-name{
+  font-family:var(--fd);font-size:1.35rem;font-weight:700;
+  color:var(--white);margin-bottom:5px;line-height:1.2;
+}
+.pb-desc{font-size:.88rem;color:var(--muted);line-height:1.7;max-width:620px;}
+.pb-tools{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;}
+.pb-tool{font-size:.7rem;color:var(--muted);background:var(--surf);border:1px solid var(--bdr);border-radius:5px;padding:2px 8px;}
+.pb-arrow{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--bdr2);display:flex;
+  align-items:center;justify-content:center;
+  color:var(--gold);font-size:1.1rem;flex-shrink:0;
+  transition:all .3s;
+}
+.pb:hover .pb-arrow{background:var(--gold);border-color:var(--gold);color:#000;transform:translate(2px,-2px);}
+.pb-expand{
+  max-height:0;overflow:hidden;
+  transition:max-height .55s cubic-bezier(.16,1,.3,1);
+}
+.pb.open .pb-expand{max-height:500px;border-top:1px solid var(--bdr);}
+.pb-ei{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+  padding:24px 32px 20px calc(72px + 2rem + 32px);
+}
+.pb-ei h4{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;}
+.pb-ei ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.pb-ei li{font-size:.86rem;color:var(--muted);line-height:1.65;padding-left:14px;position:relative;}
+.pb-ei li::before{content:'›';position:absolute;left:0;color:var(--gold);font-weight:700;}
+.pb-ctas{padding:0 32px 24px calc(72px + 2rem + 32px);display:flex;gap:.75rem;}
+
+/* ── EXPERIENCE ── */
+.exp-list{display:flex;flex-direction:column;gap:12px;}
+.ei{
+  background:var(--card);border:1px solid var(--bdr2);
+  border-radius:var(--rl);overflow:hidden;
+  transition:border-color .3s;
+}
+.ei:hover{border-color:var(--gold-b);}
+.ei-head{
+  display:grid;grid-template-columns:1fr auto;
+  gap:2rem;align-items:center;
+  padding:24px 28px;cursor:pointer;
+}
+.ei-role{font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.ei-co{font-family:var(--fd);font-size:1.3rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:3px;}
+.ei-period{font-size:.82rem;color:var(--muted);font-weight:500;}
+.ei-clients{font-size:.79rem;color:var(--gold);margin-top:2px;opacity:.8;}
+.ei-tog{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--bdr2);display:flex;align-items:center;
+  justify-content:center;color:var(--muted);font-size:.9rem;
+  flex-shrink:0;transition:all .3s;background:var(--surf);
+}
+.ei.open .ei-tog{background:var(--gold);border-color:var(--gold);color:#000;transform:rotate(45deg);}
+.ei-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1);}
+.ei.open .ei-body{max-height:600px;}
+.ei-bi{padding:0 28px 24px;border-top:1px solid var(--bdr);padding-top:20px;}
+.ei-bi ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:16px;}
+.ei-bi li{font-size:.88rem;color:var(--muted);line-height:1.7;padding-left:16px;position:relative;}
+.ei-bi li::before{content:'›';position:absolute;left:0;color:var(--gold);font-weight:700;}
+.ei-tools{display:flex;flex-wrap:wrap;gap:6px;}
+.ei-tool{font-size:.74rem;color:var(--text);background:var(--surf);border:1px solid var(--bdr);border-radius:5px;padding:3px 9px;}
+
+/* ── CONTACT ── */
+.contact-inner{max-width:620px;margin:0 auto;text-align:center;}
+.contact-h{
+  font-family:var(--fd);font-size:clamp(2rem,4.5vw,3rem);
+  color:var(--white);line-height:1.1;margin-bottom:1rem;font-weight:800;
+}
+.contact-h em{color:var(--gold);font-style:italic;font-weight:400;}
+.contact-sub{color:var(--muted);font-size:.97rem;line-height:1.85;margin-bottom:2rem;}
+.contact-details{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;
+  margin-bottom:2.5rem;
+  background:var(--card);border:1px solid var(--bdr2);
+  border-radius:var(--rl);padding:24px;
+}
+.cdi{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);}
+.cdi a{color:var(--muted);transition:color .2s;}
+.cdi a:hover{color:var(--gold);}
+.cdi-icon{font-size:.9rem;color:var(--gold);}
+.contact-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--surf);border-top:1px solid var(--bdr);
+  padding:1.8rem clamp(1.5rem,5vw,3rem);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.f-logo{font-family:var(--fd);color:var(--gold);font-size:.95rem;font-weight:700;}
+.f-r{font-size:.78rem;color:var(--muted);}
+.f-r a{color:var(--muted);transition:color .2s;}
+.f-r a:hover{color:var(--gold);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes lineGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;}.hero-photo{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .pb-top{grid-template-columns:1fr auto;padding:22px;}.pb-num{display:none;}
+  .pb-ei{grid-template-columns:1fr;padding:18px 22px;}.pb-ctas{padding:0 22px 22px;}
+  .nav-center{display:none;}
+}
+@media(max-width:600px){
+  .ei-head{padding:18px 20px;}.ei-bi{padding:0 20px 20px;padding-top:18px;}
+  .contact-details{flex-direction:column;align-items:flex-start;text-align:left;}
+  footer{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="topnav">
+  <a href="#hero" class="nav-logo">Chetan Sonar</a>
+  <ul class="nav-center">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:chetan.sonar@outlook.com" class="nav-cta">Let's Talk</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="float-imgs">
+    <div class="fi fi1"><img src="images/jtbd.png" alt=""></div>
+    <div class="fi fi2"><img src="images/kano.png" alt=""></div>
+    <div class="fi fi3"><img src="images/moscow.png" alt=""></div>
+    <div class="fi fi4"><img src="images/mvp.png" alt=""></div>
+    <div class="fi fi5"><img src="images/rice.png" alt=""></div>
+    <div class="fi fi6"><img src="images/personas.png" alt=""></div>
+  </div>
+  <div class="hero-wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag"><span class="hero-pulse"></span>Product Manager · Open to Opportunities</div>
+        <h1 class="hero-h1">
+          I turn messy<br>problems into<br><span class="accent italic">clear products.</span>
+        </h1>
+        <p class="hero-sub">13+ years bridging strategy, user insight, and technical delivery across eCommerce, enterprise SaaS, and AI-powered products. Based in Amsterdam, available worldwide.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-p">View Projects →</a>
+          <a href="#experience" class="btn-g">See Experience</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <div class="photo-init">
+            <div class="photo-letters">CS</div>
+            <div class="photo-hint">Add your photo here</div>
+          </div>
+        </div>
+        <div class="photo-ring"></div>
+        <div class="photo-decor">🎯</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-row">
+    <span class="mi"><span class="mi-dot"></span>Product Roadmap</span>
+    <span class="mi"><span class="mi-dot"></span>User Research</span>
+    <span class="mi"><span class="mi-dot"></span>Agile · Scrum</span>
+    <span class="mi"><span class="mi-dot"></span>RICE Scoring</span>
+    <span class="mi"><span class="mi-dot"></span>MoSCoW Method</span>
+    <span class="mi"><span class="mi-dot"></span>Kano Model</span>
+    <span class="mi"><span class="mi-dot"></span>Jobs-To-Be-Done</span>
+    <span class="mi"><span class="mi-dot"></span>MVP Definition</span>
+    <span class="mi"><span class="mi-dot"></span>GA4 · GTM</span>
+    <span class="mi"><span class="mi-dot"></span>Power BI</span>
+    <span class="mi"><span class="mi-dot"></span>Azure DevOps</span>
+    <span class="mi"><span class="mi-dot"></span>A/B Testing</span>
+    <span class="mi"><span class="mi-dot"></span>CRO · eCommerce</span>
+    <span class="mi"><span class="mi-dot"></span>Backlog Grooming</span>
+    <span class="mi"><span class="mi-dot"></span>Figma · JIRA</span>
+    <span class="mi"><span class="mi-dot"></span>Stakeholder Mgmt</span>
+    <span class="mi"><span class="mi-dot"></span>SQL · Python</span>
+    <span class="mi"><span class="mi-dot"></span>Optimizely · CMS</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="mi"><span class="mi-dot"></span>Product Roadmap</span>
+    <span class="mi"><span class="mi-dot"></span>User Research</span>
+    <span class="mi"><span class="mi-dot"></span>Agile · Scrum</span>
+    <span class="mi"><span class="mi-dot"></span>RICE Scoring</span>
+    <span class="mi"><span class="mi-dot"></span>MoSCoW Method</span>
+    <span class="mi"><span class="mi-dot"></span>Kano Model</span>
+    <span class="mi"><span class="mi-dot"></span>Jobs-To-Be-Done</span>
+    <span class="mi"><span class="mi-dot"></span>MVP Definition</span>
+    <span class="mi"><span class="mi-dot"></span>GA4 · GTM</span>
+    <span class="mi"><span class="mi-dot"></span>Power BI</span>
+    <span class="mi"><span class="mi-dot"></span>Azure DevOps</span>
+    <span class="mi"><span class="mi-dot"></span>A/B Testing</span>
+    <span class="mi"><span class="mi-dot"></span>CRO · eCommerce</span>
+    <span class="mi"><span class="mi-dot"></span>Backlog Grooming</span>
+    <span class="mi"><span class="mi-dot"></span>Figma · JIRA</span>
+    <span class="mi"><span class="mi-dot"></span>Stakeholder Mgmt</span>
+    <span class="mi"><span class="mi-dot"></span>SQL · Python</span>
+    <span class="mi"><span class="mi-dot"></span>Optimizely · CMS</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section section-bg">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="sec-eyebrow sr">About Me</span>
+        <div class="curtain-outer sr d1">
+          <span class="curtain-inner sec-title">From BA to<br>product <em style="color:var(--gold);font-style:italic;font-weight:400;">thinker.</em></span>
+        </div>
+        <div class="about-text">
+          <p class="sr d2">I started my career translating business needs into technical requirements for clients like <strong>Deutsche Bank</strong> and <strong>Volvo Group</strong>. Over 13 years, that evolved into owning product roadmaps, running discovery, defining MVPs, and shipping features that move real metrics.</p>
+          <p class="sr d3">Today I've completed a full TPO stint at <strong>DEPT® Agency</strong> running multi-client eCommerce programs for <strong>Action, Red Bull, Avery Dennison, and Muuto</strong>. I also completed a Product Management programme at <strong>IIT Patna</strong>, building 9 PM projects end-to-end.</p>
+          <p class="sr d4">I care about understanding the user problem before writing a single requirement — and making every sprint move something that matters.</p>
+        </div>
+        <div class="stats sr d5">
+          <div class="stat"><div class="stat-n">13+</div><div class="stat-l">Years experience</div></div>
+          <div class="stat"><div class="stat-n">9</div><div class="stat-l">PM projects</div></div>
+          <div class="stat"><div class="stat-n">7</div><div class="stat-l">Companies</div></div>
+          <div class="stat"><div class="stat-n">4</div><div class="stat-l">Certifications</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="cert-title sr">Certifications</div>
+        <div class="certs">
+          <div class="cert sr d1"><span class="cdot"></span><div><div class="cname">Certified Scrum Product Owner®</div><div class="ciss">Scrum Alliance · CSPO®</div></div></div>
+          <div class="cert sr d2"><span class="cdot"></span><div><div class="cname">Azure Fundamentals</div><div class="ciss">Microsoft Certified</div></div></div>
+          <div class="cert sr d3"><span class="cdot"></span><div><div class="cname">Power BI Data Analyst Associate</div><div class="ciss">Microsoft Certified</div></div></div>
+          <div class="cert sr d4"><span class="cdot"></span><div><div class="cname">Google Analytics</div><div class="ciss">Google Certified</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <span class="sec-eyebrow sr">IIT Patna · PM Programme</span>
+    <div class="curtain-outer sr d1"><span class="curtain-inner sec-title">Projects.</span></div>
+    <p class="sec-sub sr d2">Nine end-to-end product challenges — AI tools, ride-hailing, fintech, wellbeing, eCommerce. Each started with a real user problem. Click to expand details.</p>
+    <div class="proj-list">
+
+      <div class="pb sr d1" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">01</span>
+          <div><span class="pb-tag">AI Product · PRD</span><div class="pb-name">ReelRocket</div><div class="pb-desc">An AI co-pilot helping Indian small businesses create high-quality Instagram Reels — scripts, voiceovers, trend-based ideas in minutes.</div><div class="pb-tools"><span class="pb-tool">User Research</span><span class="pb-tool">PRD</span><span class="pb-tool">MoSCoW</span><span class="pb-tool">AI Product</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>SMB owners lack time & skills for consistent Reels content</li><li>JTBD analysis for Indian SMB market; full PRD with user stories</li><li>MVP prioritised using MoSCoW method</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>Activation rate & weekly active creators as north star metrics</li><li>Stakeholders: Engineering, Design, Data Science, AI Engineering</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full PRD ↗</a><a href="reelrocket.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+      <div class="pb sr d2" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">02</span>
+          <div><span class="pb-tag">GTM Strategy</span><div class="pb-name">HireMate</div><div class="pb-desc">Complete go-to-market and launch strategy for an AI-powered hiring assistant designed to simplify recruitment for SMBs.</div><div class="pb-tools"><span class="pb-tool">GTM</span><span class="pb-tool">Positioning</span><span class="pb-tool">Pricing</span><span class="pb-tool">Launch Sequencing</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>SMBs lose good hires to slow, manual recruitment processes</li><li>Beachhead: 10–250 employee Indian tech/services firms</li><li>Freemium-to-paid with clear feature gating</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>Positioning vs enterprise ATS tools; acquisition channel strategy</li><li>KPIs: signups, activation rate, trial-to-paid conversion</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full Strategy ↗</a><a href="hiremate.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+      <div class="pb sr d3" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">03</span>
+          <div><span class="pb-tag">GTM Strategy</span><div class="pb-name">SwiftRide</div><div class="pb-desc">Full GTM plan for a ride-hailing service targeting underserved tier-2 Indian cities — segmentation, pricing, supply-side launch, growth channels.</div><div class="pb-tools"><span class="pb-tool">Market Entry</span><span class="pb-tool">Competitive Analysis</span><span class="pb-tool">Pricing</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>Ola/Uber leave tier-2 cities with poor supply density</li><li>Supply-side driver acquisition before rider-facing launch</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>Phased city rollout based on unit economics thresholds</li><li>Metrics: rides/day, driver utilisation, rider NPS, 30-day retention</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full GTM Plan ↗</a><a href="swiftride.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+      <div class="pb sr d4" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">04</span>
+          <div><span class="pb-tag">Product Strategy · Retention</span><div class="pb-name">FitStart</div><div class="pb-desc">Retention and monetisation strategy for a beginner fitness app in Tier-2 India — turning strong installs into long-term engaged, paying users.</div><div class="pb-tools"><span class="pb-tool">Funnel Analysis</span><span class="pb-tool">Retention</span><span class="pb-tool">Monetisation</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>Strong downloads but users dropping at day 3 and day 7</li><li>Redesigned onboarding to capture goals in under 2 minutes</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>Streak system for habit formation in first 21 days</li><li>Upgrade triggers based on behaviour signals, not paywalls</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full Strategy ↗</a><a href="fitstart.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+      <div class="pb sr d5" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">05</span>
+          <div><span class="pb-tag">Product Strategy · Wellbeing</span><div class="pb-name">Sukoon</div><div class="pb-desc">Holistic wellbeing platform — discovery, RICE prioritisation, user personas, and a product roadmap for a mindfulness app built for South Asian users.</div><div class="pb-tools"><span class="pb-tool">RICE</span><span class="pb-tool">User Discovery</span><span class="pb-tool">Roadmap</span><span class="pb-tool">Personas</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>Western wellbeing apps don't resonate culturally with South Asian users</li><li>3 personas; RICE-scored features; 3-phase roadmap</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>North star: weekly active calming sessions (value not vanity)</li><li>Phase 3: AI personalisation layer</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full Strategy ↗</a><a href="sukoon.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+      <div class="pb sr d6" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">06</span>
+          <div><span class="pb-tag">eCommerce · UX Research</span><div class="pb-name">ShopSmart</div><div class="pb-desc">Solving discovery fatigue in eCommerce — user research, intent-driven shopping experience design, and an MVP that reduces decision paralysis.</div><div class="pb-tools"><span class="pb-tool">User Journey</span><span class="pb-tool">Discovery</span><span class="pb-tool">MVP Definition</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>More choice leads to worse decisions — discovery fatigue is real</li><li>Guided buying flows and contextual intent capture as core solution</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>Metrics: time-to-decision, cart abandonment reduction</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full Case Study ↗</a><a href="shopsmart.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+      <div class="pb sr d7" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">07</span>
+          <div><span class="pb-tag">eCommerce · CRO · Analytics</span><div class="pb-name">Costes Webshop</div><div class="pb-desc">Deep-dive eCommerce audit of the Costes webshop — funnel analysis, UX gaps, analytics review, and a prioritised CRO roadmap.</div><div class="pb-tools"><span class="pb-tool">Funnel Analysis</span><span class="pb-tool">UX Audit</span><span class="pb-tool">GA4</span><span class="pb-tool">CRO</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>Full funnel review: homepage → category → PDP → cart → checkout</li><li>Most friction concentrated on mobile device sessions</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>Simplified checkout; A/B testing roadmap with impact scoring</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full Case Study ↗</a><a href="costes.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+      <div class="pb sr d8" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">08</span>
+          <div><span class="pb-tag">FinTech · Product Vision</span><div class="pb-name">SaveEasy</div><div class="pb-desc">Product vision and strategy for a personal finance app empowering first-time earners — making saving simple, stress-free, and habitual.</div><div class="pb-tools"><span class="pb-tool">Product Vision</span><span class="pb-tool">FinTech</span><span class="pb-tool">Behavioural Design</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>Young professionals feel anxious, not just underserved by finance tools</li><li>Vision: lifelong financial confidence through simplicity</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>Onboarding around goals; gradual complexity reveal; milestone celebrations</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full Strategy ↗</a><a href="saveeasy.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+      <div class="pb sr d9" onclick="togglePB(this)">
+        <div class="pb-top">
+          <span class="pb-num">09</span>
+          <div><span class="pb-tag">Product Thinking · Case Study</span><div class="pb-name">Duolingo — Product Thinking</div><div class="pb-desc">End-to-end product thinking on Duolingo: JTBD analysis, customer journey map, opportunity sizing, RICE prioritisation, and MVP hypothesis.</div><div class="pb-tools"><span class="pb-tool">JTBD</span><span class="pb-tool">CJM</span><span class="pb-tool">RICE</span><span class="pb-tool">MVP</span></div></div>
+          <div class="pb-arrow">↗</div>
+        </div>
+        <div class="pb-expand">
+          <div class="pb-ei">
+            <div><h4>Problem & Approach</h4><ul><li>Gap between intent (starting a language) and outcome (learning it)</li><li>Streak mechanic drives opens but not meaningful engagement</li></ul></div>
+            <div><h4>Key Deliverables</h4><ul><li>RICE-prioritised features; MVP: visible fluency milestones</li><li>Success: 7-day retention for users completing milestones</li></ul></div>
+          </div>
+          <div class="pb-ctas"><a href="#" class="btn-p" target="_blank">View Full Case Study ↗</a><a href="duolingo.html" class="btn-g">Details →</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section section-bg">
+  <div class="wrap">
+    <span class="sec-eyebrow sr">Work Experience</span>
+    <div class="curtain-outer sr d1"><span class="curtain-inner sec-title">Where I've built things.</span></div>
+    <p class="sec-sub sr d2">Click any role to expand — responsibilities, clients, tools, and what I actually delivered.</p>
+    <div class="exp-list">
+
+      <div class="ei sr d1" onclick="toggleEI(this)">
+        <div class="ei-head">
+          <div><div class="ei-role">Technical Product Owner</div><div class="ei-co">DEPT® Agency</div><div class="ei-period">Aug 2025 – Mar 2026 · Amsterdam</div><div class="ei-clients">Action · Avery Dennison · Red Bull · Muuto</div></div>
+          <div class="ei-tog">+</div>
+        </div>
+        <div class="ei-body"><div class="ei-bi">
+          <ul>
+            <li>Owned roadmap planning and cross-team prioritisation for multiple eCommerce and enterprise clients, aligning product strategy with business goals and technical architecture.</li>
+            <li>Defined epics and detailed user stories for platform features, driving refinement, sprint planning, and backlog structuring to improve delivery predictability.</li>
+            <li>Managed complex integration streams including CMS (Optimizely), APIs, middleware, and system-to-system dependencies across multiple client domains.</li>
+            <li>Facilitated stakeholder workshops to capture business needs, validate flows, and align scope. Validated releases through structured UAT collaboration.</li>
+          </ul>
+          <div class="ei-tools"><span class="ei-tool">Optimizely</span><span class="ei-tool">Azure DevOps</span><span class="ei-tool">JIRA</span><span class="ei-tool">Confluence</span><span class="ei-tool">Figma</span><span class="ei-tool">REST APIs</span><span class="ei-tool">Agile / Scrum</span></div>
+        </div></div>
+      </div>
+
+      <div class="ei sr d2" onclick="toggleEI(this)">
+        <div class="ei-head">
+          <div><div class="ei-role">Application Manager</div><div class="ei-co">MarketResponse B.V.</div><div class="ei-period">Jan 2024 – Jan 2025 · Utrecht</div></div>
+          <div class="ei-tog">+</div>
+        </div>
+        <div class="ei-body"><div class="ei-bi">
+          <ul>
+            <li>Prioritised product roadmap for SaaS applications, aligning platform features with UX goals and business strategy.</li>
+            <li>Translated stakeholder needs into clear user stories, driving iterative improvements via Agile sprints. Facilitated sprint planning, retrospectives, and demos.</li>
+          </ul>
+          <div class="ei-tools"><span class="ei-tool">JIRA</span><span class="ei-tool">Confluence</span><span class="ei-tool">Agile</span><span class="ei-tool">Scrum</span><span class="ei-tool">Backlog Management</span></div>
+        </div></div>
+      </div>
+
+      <div class="ei sr d3" onclick="toggleEI(this)">
+        <div class="ei-head">
+          <div><div class="ei-role">Web Analyst</div><div class="ei-co">Miele X B.V.</div><div class="ei-period">Sep 2022 – Aug 2023 · Amsterdam</div></div>
+          <div class="ei-tog">+</div>
+        </div>
+        <div class="ei-body"><div class="ei-bi">
+          <ul>
+            <li>Optimised GA4 and GTM implementations to enhance tracking accuracy and deliver customer journey insights informing UX and marketing strategies.</li>
+            <li>Coordinated A/B testing with UX and CRO teams, driving data-backed improvements in conversion rates and global eCommerce performance.</li>
+          </ul>
+          <div class="ei-tools"><span class="ei-tool">GA4</span><span class="ei-tool">Google Tag Manager</span><span class="ei-tool">Looker Studio</span><span class="ei-tool">Hotjar</span><span class="ei-tool">A/B Testing</span><span class="ei-tool">Optimizely</span><span class="ei-tool">SQL</span></div>
+        </div></div>
+      </div>
+
+      <div class="ei sr d4" onclick="toggleEI(this)">
+        <div class="ei-head">
+          <div><div class="ei-role">Business Analyst</div><div class="ei-co">Edifixio Pvt Ltd</div><div class="ei-period">Nov 2021 – Aug 2022 · Bangalore</div><div class="ei-clients">Client: Schneider Electric</div></div>
+          <div class="ei-tog">+</div>
+        </div>
+        <div class="ei-body"><div class="ei-bi">
+          <ul>
+            <li>Translated stakeholder needs into prioritised user stories to drive UX enhancements on Schneider Electric B2B eCommerce platforms.</li>
+            <li>Drove sprint execution through backlog management in JIRA and Confluence. Conducted UAT to identify pain points and improve B2B interfaces.</li>
+          </ul>
+          <div class="ei-tools"><span class="ei-tool">JIRA</span><span class="ei-tool">Confluence</span><span class="ei-tool">UAT</span><span class="ei-tool">B2B eCommerce</span><span class="ei-tool">Agile</span></div>
+        </div></div>
+      </div>
+
+      <div class="ei sr d5" onclick="toggleEI(this)">
+        <div class="ei-head">
+          <div><div class="ei-role">Senior Business Analyst</div><div class="ei-co">HCL Technologies</div><div class="ei-period">Jul 2015 – Nov 2021 · Bangalore <span style="color:var(--gold);font-weight:600;">(6 years)</span></div><div class="ei-clients">Deutsche Bank · Volvo Group</div></div>
+          <div class="ei-tog">+</div>
+        </div>
+        <div class="ei-body"><div class="ei-bi">
+          <ul>
+            <li>Delivered internal financial and operational SaaS tools by defining MVPs and BRDs with stakeholders at Deutsche Bank and Volvo Group.</li>
+            <li>Drafted BRDs, functional specifications, and user stories. Conducted UAT and stakeholder reviews to ensure successful rollout across programme streams.</li>
+          </ul>
+          <div class="ei-tools"><span class="ei-tool">BRD</span><span class="ei-tool">User Stories</span><span class="ei-tool">UAT</span><span class="ei-tool">JIRA</span><span class="ei-tool">MVP Definition</span><span class="ei-tool">Stakeholder Management</span></div>
+        </div></div>
+      </div>
+
+      <div class="ei sr d6" onclick="toggleEI(this)">
+        <div class="ei-head">
+          <div><div class="ei-role">CRM Practitioner</div><div class="ei-co">Concentrix Pvt Ltd</div><div class="ei-period">Jul 2014 – Jun 2015 · Pune</div><div class="ei-clients">Client: Virgin Media</div></div>
+          <div class="ei-tog">+</div>
+        </div>
+        <div class="ei-body"><div class="ei-bi">
+          <ul>
+            <li>Streamlined CRM workflows, improved coordination between service teams and onsite engineers, and enhanced case tracking accuracy for faster issue resolution.</li>
+          </ul>
+          <div class="ei-tools"><span class="ei-tool">CRM</span><span class="ei-tool">Workflow Optimisation</span><span class="ei-tool">Case Tracking</span></div>
+        </div></div>
+      </div>
+
+      <div class="ei sr d7" onclick="toggleEI(this)">
+        <div class="ei-head">
+          <div><div class="ei-role">Co-Founder</div><div class="ei-co">Ahilane Pvt Ltd</div><div class="ei-period">Apr 2013 – Jun 2014 · Pune</div></div>
+          <div class="ei-tog">+</div>
+        </div>
+        <div class="ei-body"><div class="ei-bi">
+          <ul>
+            <li>Co-founded and led a service operations firm, establishing case-tracking workflows, coordinating cross-team issue resolution, and improving end-to-end service efficiency for clients.</li>
+          </ul>
+          <div class="ei-tools"><span class="ei-tool">Operations</span><span class="ei-tool">Service Design</span><span class="ei-tool">Team Leadership</span></div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="contact-inner sr">
+      <span class="sec-eyebrow" style="display:block;text-align:center;">Let's Talk</span>
+      <div class="curtain-outer" style="text-align:center;">
+        <span class="curtain-inner contact-h">Got a product challenge<br>worth <em>solving?</em></span>
+      </div>
+      <p class="contact-sub">Open to Product Manager, Product Owner, and Business Analyst roles. Available for remote and on-site opportunities across Europe and beyond — happy to connect anytime.</p>
+      <div class="contact-details">
+        <div class="cdi"><span class="cdi-icon">✉</span><a href="mailto:chetan.sonar@outlook.com">chetan.sonar@outlook.com</a></div>
+        <div class="cdi"><span class="cdi-icon">📞</span><a href="tel:+31684161935">+31 684 161 935</a></div>
+        <div class="cdi"><span class="cdi-icon">📍</span><span>Amsterdam, The Netherlands</span></div>
+        <div class="cdi"><span class="cdi-icon">🔗</span><a href="https://linkedin.com/in/chetan-sonar-649a28143/" target="_blank">LinkedIn</a></div>
+        <div class="cdi"><span class="cdi-icon">🌐</span><a href="https://metricflow.nl" target="_blank">metricflow.nl</a></div>
+      </div>
+      <div class="contact-btns">
+        <a href="mailto:chetan.sonar@outlook.com" class="btn-p">Send an Email →</a>
+        <a href="https://linkedin.com/in/chetan-sonar-649a28143/" target="_blank" class="btn-g">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Chetan Sonar — Product Manager</div>
+  <div class="f-r">
+    <a href="https://metricflow.nl" target="_blank">metricflow.nl</a> ·
+    <a href="https://linkedin.com/in/chetan-sonar-649a28143/" target="_blank">LinkedIn</a> ·
+    Amsterdam, NL · +31 684 161 935
+  </div>
+</footer>
+
+<script>
+/* ── SCROLL REVEAL ── */
+const revIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.sr').forEach(el => revIO.observe(el));
+
+/* ── CURTAIN REVEAL ── */
+const curIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      curIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.curtain-outer').forEach(el => curIO.observe(el));
+
+/* ── PROJECT TOGGLE ── */
+function togglePB(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.pb.open').forEach(b => b.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+/* ── EXPERIENCE TOGGLE ── */
+function toggleEI(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.ei.open').forEach(b => b.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+/* ── NAV ACTIVE STATE ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-center a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}, { passive: true });
+
+/* ── PARALLAX HERO BG ── */
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const fi = document.querySelector('.float-imgs');
+  const hb = document.querySelector('.hero-bg');
+  if (fi) fi.style.transform = `translateY(${y * 0.18}px)`;
+  if (hb) hb.style.transform = `translateY(${y * 0.12}px)`;
+}, { passive: true });
+
+/* ── STAGGER ON PROJECT/EXP ITEMS IN VIEW ── */
+const staggerIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const siblings = [...e.target.parentElement.children];
+      siblings.forEach((s, i) => {
+        if (s.classList.contains('sr') && !s.classList.contains('visible')) {
+          setTimeout(() => { s.classList.add('visible'); }, i * 80);
+        }
+      });
+      staggerIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.proj-list, .exp-list').forEach(list => {
+  if (list.firstElementChild) staggerIO.observe(list.firstElementChild);
+});
+</script>
+</body>
+</html>

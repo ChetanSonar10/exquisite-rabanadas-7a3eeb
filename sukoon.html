@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--topaz:#E8820C;--topaz-light:#F5A63C;--topaz-dim:rgba(232,130,12,0.15);--topaz-border:rgba(232,130,12,0.28);--bg:#0C0C0F;--surface:#111116;--card:#16161E;--border:#24242E;--text:#EDE8E0;--muted:#7E7A8F;--white:#FFFFFF;--font-d:"DM Serif Display",serif;--font-b:"DM Sans",sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);line-height:1.7;-webkit-font-smoothing:antialiased;}
+::selection{background:var(--topaz);color:#000;}a{text-decoration:none;color:inherit;}
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,3rem);background:rgba(12,12,15,0.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--font-d);font-size:1.2rem;color:var(--topaz);}
+.nav-back{font-size:.875rem;font-weight:500;color:var(--muted);transition:color .2s;display:flex;align-items:center;gap:6px;}
+.nav-back:hover{color:var(--topaz);}
+.container{max-width:820px;margin:0 auto;padding:0 clamp(1.5rem,5vw,2.5rem);}
+.proj-hero{padding:140px 0 60px;border-bottom:1px solid var(--border);}
+.proj-type{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--topaz);background:var(--topaz-dim);border:1px solid var(--topaz-border);border-radius:100px;padding:5px 14px;display:inline-block;margin-bottom:1.5rem;}
+.proj-title{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,3.4rem);color:var(--white);line-height:1.1;letter-spacing:-.02em;margin-bottom:1rem;}
+.proj-subtitle{font-size:1.1rem;color:var(--muted);line-height:1.8;max-width:600px;margin-bottom:2rem;}
+.proj-meta{display:flex;flex-wrap:wrap;gap:2rem;margin-bottom:2rem;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:14px;}
+.proj-meta-item{display:flex;flex-direction:column;gap:3px;}
+.proj-meta-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.proj-meta-val{font-size:.9rem;font-weight:600;color:var(--text);}
+.proj-cta-bar{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:8px;font-weight:600;font-size:.9rem;transition:all .25s;border:none;cursor:pointer;font-family:var(--font-b);}
+.btn-primary{background:var(--topaz);color:#000;}
+.btn-primary:hover{background:var(--topaz-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,130,12,.3);}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{border-color:var(--topaz);color:var(--topaz);}
+.proj-body{padding:60px 0 100px;}
+.proj-section{margin-bottom:52px;}
+.proj-section-label{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--topaz);margin-bottom:12px;display:block;}
+.proj-section h2{font-family:var(--font-d);font-size:1.6rem;color:var(--white);margin-bottom:16px;}
+.proj-section p{color:var(--muted);font-size:.95rem;line-height:1.85;margin-bottom:.8rem;}
+.proj-section ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px;}
+.proj-section li{color:var(--muted);font-size:.92rem;line-height:1.7;padding-left:20px;position:relative;}
+.proj-section li::before{content:"›";position:absolute;left:0;color:var(--topaz);font-weight:700;}
+.proj-highlight{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--topaz);border-radius:0 14px 14px 0;padding:20px 24px;margin:24px 0;}
+.proj-highlight p{color:var(--text) !important;font-size:1rem !important;font-weight:500;}
+.tools-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.tool-tag{font-size:.8rem;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px 12px;}
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem clamp(1.5rem,5vw,3rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:var(--font-d);color:var(--topaz);}
+.footer-r{font-size:.82rem;color:var(--muted);}
+.footer-r a{color:var(--muted);transition:color .2s;}.footer-r a:hover{color:var(--topaz);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.proj-hero .container>*{animation:fadeUp .6s ease both;}
+.proj-hero .container>*:nth-child(2){animation-delay:.1s}.proj-hero .container>*:nth-child(3){animation-delay:.18s}
+.proj-hero .container>*:nth-child(4){animation-delay:.26s}.proj-hero .container>*:nth-child(5){animation-delay:.34s}
+</style>
+</head>
+<title>Sukoon — Wellbeing App | Chetan Sonar</title></head><body>
+<nav><a href="index.html" class="nav-logo">Chetan Sonar</a><a href="index.html#projects" class="nav-back">← Back to Projects</a></nav>
+<section class="proj-hero"><div class="container">
+<span class="proj-type">Product Strategy · Wellbeing</span>
+<h1 class="proj-title">Sukoon</h1>
+<p class="proj-subtitle">A holistic wellbeing platform strategy — covering discovery, feature prioritisation, user personas, and a product roadmap for a mindfulness and mental wellness app.</p>
+<div class="proj-meta">
+  <div class="proj-meta-item"><span class="proj-meta-label">Programme</span><span class="proj-meta-val">IIT Patna · PM Programme</span></div>
+  <div class="proj-meta-item"><span class="proj-meta-label">Document Type</span><span class="proj-meta-val">Product Strategy &amp; Roadmap</span></div>
+  <div class="proj-meta-item"><span class="proj-meta-label">Role</span><span class="proj-meta-val">Product Manager</span></div>
+</div>
+<div class="proj-cta-bar">
+  <a href="#" class="btn btn-primary" target="_blank" rel="noopener">View Full Strategy ↗</a>
+  <a href="index.html#projects" class="btn btn-ghost">← All Projects</a>
+</div>
+</div></section>
+<section class="proj-body"><div class="container">
+<div class="proj-section"><span class="proj-section-label">The Opportunity</span><h2>Mental wellness is underserved in South Asia.</h2><p>The wellbeing app market is dominated by Western products that don't resonate with South Asian users culturally or linguistically. Sukoon is designed to fill that gap — grounding mental wellness in familiar practices, language, and lived experiences.</p></div>
+<div class="proj-section"><span class="proj-section-label">Product Strategy</span><h2>Building with empathy at the centre.</h2><ul>
+<li>Defined three primary user personas: the stressed urban professional, the anxious student, and the recovering individual seeking daily calm routines</li>
+<li>Conducted discovery to map unmet needs, cultural sensitivities, and competitor gaps in the mindfulness space</li>
+<li>Prioritised core features using a RICE scoring framework: guided breathing, sleep stories, mood journaling, and community circles</li>
+<li>Designed a product roadmap across three phases: core habit formation, community features, and personalisation with AI</li>
+<li>Defined north star metric as "weekly active calming sessions" rather than DAU — measuring value, not vanity</li>
+</ul></div>
+<div class="proj-section"><span class="proj-section-label">Tools &amp; Methods</span><h2>How I worked.</h2><div class="tools-row"><span class="tool-tag">User Discovery</span><span class="tool-tag">Persona Development</span><span class="tool-tag">RICE Prioritisation</span><span class="tool-tag">Product Roadmap</span><span class="tool-tag">North Star Metric</span><span class="tool-tag">Competitive Analysis</span></div></div>
+</div></section>
+<footer><div class="footer-logo">Chetan Sonar</div><div class="footer-r"><a href="index.html">Portfolio</a> · <a href="https://linkedin.com/in/chetan-sonar-649a28143/" target="_blank">LinkedIn</a></div></footer>
+</body></html>
